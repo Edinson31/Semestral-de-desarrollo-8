@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "Smart Waste Management - DS8 UTP",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-pi-pico-w", "id": "pico", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultra", "top": -120, "left": 160, "attrs": { "distance": "100" } },
+    { "type": "wokwi-dht22", "id": "dht", "top": -130, "left": -150, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn", "top": 130, "left": -110, "attrs": { "color": "blue" } },
+    { "type": "wokwi-led", "id": "ledg", "top": 90, "left": 200, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "ledy", "top": 140, "left": 200, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "ledr", "top": 190, "left": 200, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "rg", "top": 100, "left": 140, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "ry", "top": 150, "left": 140, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "rr", "top": 200, "left": 140, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz", "top": 260, "left": 60, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-servo", "id": "servo", "top": 260, "left": 200, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd", "top": -280, "left": 0, "attrs": { "pins": "i2c" } }
+  ],
+  "connections": [
+    ["pico:GP0", "lcd:SDA", "green", []],
+    ["pico:GP1", "lcd:SCL", "purple", []],
+    ["lcd:VCC", "pico:VBUS", "red", []],
+    ["lcd:GND", "pico:GND.1", "black", []],
+
+    ["pico:GP2", "ultra:ECHO", "orange", []],
+    ["pico:GP3", "ultra:TRIG", "yellow", []],
+    ["ultra:VCC", "pico:VBUS", "red", []],
+    ["ultra:GND", "pico:GND.1", "black", []],
+
+    ["pico:GP4", "dht:SDA", "green", []],
+    ["dht:VCC", "pico:3V3", "red", []],
+    ["dht:GND", "pico:GND.1", "black", []],
+
+    ["pico:GP5", "btn:1.l", "blue", []],
+    ["btn:2.l", "pico:GND.1", "black", []],
+
+    ["pico:GP10", "rg:1", "green", []],
+    ["rg:2", "ledg:A", "green", []],
+    ["ledg:C", "pico:GND.1", "black", []],
+
+    ["pico:GP11", "ry:1", "gold", []],
+    ["ry:2", "ledy:A", "gold", []],
+    ["ledy:C", "pico:GND.1", "black", []],
+
+    ["pico:GP12", "rr:1", "red", []],
+    ["rr:2", "ledr:A", "red", []],
+    ["ledr:C", "pico:GND.1", "black", []],
+
+    ["pico:GP13", "bz:2", "purple", []],
+    ["bz:1", "pico:GND.1", "black", []],
+
+    ["pico:GP14", "servo:PWM", "orange", []],
+    ["servo:V+", "pico:VBUS", "red", []],
+    ["servo:GND", "pico:GND.1", "black", []]
+  ],
+  "dependencies": {}
+}

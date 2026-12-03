@@ -1,0 +1,9 @@
+# ===== PC: puente MQTT -> SQLite y consultas =====
+paho-mqtt>=1.6        # cliente MQTT del puente (funciona con 1.x y 2.x)
+# sqlite3, json, argparse, csv, logging vienen con Python (no se instalan)
+
+# ===== Dispositivo (Raspberry Pi Pico W, MicroPython) =====
+# No se instalan con pip: ya vienen en el firmware de MicroPython o en Wokwi.
+#   umqtt.simple   (cliente MQTT; si falta, main lo instala con mip)
+#   dht, machine, network, ntptime, micropython, json, os, time
+# Librería propia incluida en el proyecto: lcd_i2c.py (driver LCD 16x2 I2C)
